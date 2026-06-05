@@ -1,0 +1,326 @@
+HUONG DAN RUN DU AN JOB MATCH AI
+================================
+
+1. THU MUC DU AN
+----------------
+Mo terminal/PowerShell tai thu muc:
+
+    D:\VKU\DACN\job-match-AI-web-main\job-match-AI-web-main
+
+Kiem tra trong thu muc nay phai co cac file chinh:
+
+    main.py
+    requirements.txt
+    config.py
+    db_job_tuan.xlsx
+    jobs_vietnamworks.xlsx
+    web\app.py
+
+
+2. TAO MOI TRUONG AO PYTHON
+---------------------------
+Chay lenh:
+
+    python -m venv .venv
+
+Kich hoat moi truong ao:
+
+    .\.venv\Scripts\Activate.ps1
+
+Neu PowerShell bao loi execution policy, chay:
+
+    Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+    .\.venv\Scripts\Activate.ps1
+
+
+3. CAI THU VIEN
+---------------
+Sau khi da activate moi truong ao, chay:
+
+    pip install -r requirements.txt
+
+File requirements.txt hien tai gom cac thu vien chinh:
+
+    Flask
+    pandas
+    numpy
+    scikit-learn
+    networkx
+    rdflib
+    openpyxl
+    PyMuPDF
+    pdfplumber
+    pytesseract
+    Pillow
+    Werkzeug
+
+
+4. CHAY DU AN
+-------------
+Chay:
+
+    python main.py
+
+Khi chay thanh cong, terminal se hien server Flask. Mo trinh duyet:
+
+    http://127.0.0.1:5000
+
+API kiem tra suc khoe he thong:
+
+    http://127.0.0.1:5000/api/health
+
+Neu may khac trong cung mang muon truy cap, dung IP cua may dang chay server:
+
+    http://<IP_MAY_CHAY_SERVER>:5000
+
+
+5. LUONG SU DUNG CO BAN
+-----------------------
+1. Mo web tai http://127.0.0.1:5000
+2. Vao trang upload CV.
+3. Upload file CV dinh dang PDF.
+4. He thong se:
+   - Doc text tu PDF bang PyMuPDF/pdfplumber/OCR.
+   - Trich xuat skill, role, dia diem, kinh nghiem.
+   - Vector hoa CV bang TF-IDF.
+   - Tinh diem match voi tung job.
+   - Sap xep giam dan theo diem.
+   - Hien thi top recommendation.
+
+Trang ket qua recommendation goi API:
+
+    http://127.0.0.1:5000/results?top_k=10
+
+
+6. DATABASE DUOC LUU O DAU?
+---------------------------
+Du an co nhieu loai du lieu, can phan biet ro:
+
+A. SQLite database cua ung dung
+
+    web\data\app.db
+
+Duong dan day du:
+
+    D:\VKU\DACN\job-match-AI-web-main\job-match-AI-web-main\web\data\app.db
+
+Database nay luu cac thong tin nhu:
+
+    users
+    password_resets
+    user_sessions
+    user_dashboards
+
+No duoc cau hinh trong file:
+
+    web\app.py
+
+Doan code:
+
+    DB_PATH = os.path.join(os.path.dirname(__file__), 'data', 'app.db')
+
+B. Du lieu job goc
+
+Du lieu job chinh khong nam trong SQLite, ma nam trong cac file Excel o thu muc root:
+
+    db_job_tuan.xlsx
+    jobs_vietnamworks.xlsx
+
+Danh sach file job duoc khai bao trong:
+
+    config.py
+
+Doan code:
+
+    JOB_DATA_FILES = [
+        "db_job_tuan.xlsx",
+        "jobs_vietnamworks.xlsx",
+    ]
+
+C. Du lieu da xu ly
+
+Neu chay pipeline xu ly data, output nam trong:
+
+    data\processed\
+
+Cac file thuong gap:
+
+    data\processed\jobs_clean.json
+    data\processed\job_skills.json
+    data\processed\role_taxonomy.json
+    data\processed\salary_buckets.json
+    data\processed\data_health.json
+
+D. Du lieu graph va TF-IDF
+
+Knowledge graph, job_info, TF-IDF matrix duoc load vao RAM khi chay app.
+Chung khong duoc luu truc tiep vao SQLite app.db.
+
+Code khoi tao nam o:
+
+    web\app.py - ham init_application()
+
+
+7. HUONG DAN MO XEM SQLITE DATABASE
+-----------------------------------
+Cach 1: Dung DB Browser for SQLite
+
+1. Cai DB Browser for SQLite:
+   https://sqlitebrowser.org/
+2. Mo phan mem.
+3. Chon Open Database.
+4. Chon file:
+
+       D:\VKU\DACN\job-match-AI-web-main\job-match-AI-web-main\web\data\app.db
+
+5. Vao tab Browse Data.
+6. Chon bang can xem, vi du:
+
+       users
+       user_sessions
+       user_dashboards
+
+Cach 2: Dung sqlite3 CLI neu may da cai sqlite3
+
+Chay:
+
+    sqlite3 web\data\app.db
+
+Xem danh sach bang:
+
+    .tables
+
+Xem cau truc bang:
+
+    .schema users
+    .schema user_sessions
+
+Xem du lieu:
+
+    SELECT * FROM users;
+    SELECT session_id, cv_filename, updated_at FROM user_sessions;
+    SELECT * FROM user_dashboards;
+
+Thoat:
+
+    .exit
+
+Cach 3: Dung Python de doc nhanh SQLite
+
+Chay trong PowerShell tai thu muc du an:
+
+    python -c "import sqlite3; conn=sqlite3.connect('web/data/app.db'); print(conn.execute('SELECT name FROM sqlite_master WHERE type=''table''').fetchall())"
+
+Xem user sessions:
+
+    python -c "import sqlite3; conn=sqlite3.connect('web/data/app.db'); conn.row_factory=sqlite3.Row; rows=conn.execute('SELECT session_id, cv_filename, updated_at FROM user_sessions').fetchall(); [print(dict(r)) for r in rows]"
+
+
+8. HUONG DAN MO XEM DU LIEU JOB
+-------------------------------
+A. Mo file Excel truc tiep
+
+Mo cac file sau bang Microsoft Excel:
+
+    db_job_tuan.xlsx
+    jobs_vietnamworks.xlsx
+
+Day la nguon du lieu job goc ma app load khi khoi dong.
+
+B. Xem bang Python
+
+Chay:
+
+    python -c "import pandas as pd; df=pd.read_excel('db_job_tuan.xlsx'); print(df.head()); print(df.columns); print(len(df))"
+
+Voi file VietnamWorks:
+
+    python -c "import pandas as pd; df=pd.read_excel('jobs_vietnamworks.xlsx'); print(df.head()); print(df.columns); print(len(df))"
+
+C. Xem du lieu da xu ly JSON
+
+Neu muon tao lai data processed:
+
+    python data_pipeline\prepare_jobs.py
+
+Sau do mo cac file trong:
+
+    data\processed\
+
+Vi du:
+
+    data\processed\jobs_clean.json
+    data\processed\job_skills.json
+
+Co the mo bang VS Code, Notepad++, hoac chay:
+
+    python -m json.tool data\processed\data_health.json
+
+
+9. CAC LOI THUONG GAP
+---------------------
+Loi: ModuleNotFoundError
+
+Xu ly:
+
+    pip install -r requirements.txt
+
+Loi: khong thay file job Excel
+
+Kiem tra 2 file nay co nam trong thu muc root du an khong:
+
+    db_job_tuan.xlsx
+    jobs_vietnamworks.xlsx
+
+Neu doi ten file, phai sua trong config.py tai bien JOB_DATA_FILES.
+
+Loi: OCR khong hoat dong
+
+OCR can cai Tesseract rieng tren may va them vao PATH.
+Neu CV PDF co text san thi khong nhat thiet can OCR.
+
+Loi: port 5000 dang bi dung
+
+Tat tien trinh Flask/Python dang chay, hoac sua port trong main.py:
+
+    app.run(host="0.0.0.0", port=5000, debug=True, use_reloader=False)
+
+
+10. CAC FILE CODE QUAN TRONG
+----------------------------
+Entry point:
+
+    main.py
+
+Backend Flask:
+
+    web\app.py
+
+Load PDF, Excel:
+
+    utils\data_loader.py
+
+Xu ly text, location, role, experience:
+
+    utils\text_processing.py
+
+Trich xuat skill:
+
+    scoring\skill_variants.py
+
+Tinh diem recommendation:
+
+    scoring\user_job_score.py
+
+Giai thich matched/missing skills:
+
+    scoring\xai.py
+
+Build knowledge graph cho job:
+
+    kg\job_builder.py
+
+Build node user tu CV:
+
+    kg\user_builder.py
+

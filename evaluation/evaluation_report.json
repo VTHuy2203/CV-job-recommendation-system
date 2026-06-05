@@ -1,0 +1,13 @@
+{
+  "cases": 2,
+  "precision@3": 0.6667,
+  "recall@3": 0.8333,
+  "ndcg@3": 0.852,
+  "precision@5": 0.5833,
+  "recall@5": 0.8333,
+  "ndcg@5": 0.852,
+  "precision@10": 0.5833,
+  "recall@10": 0.8333,
+  "ndcg@10": 0.852,
+  "mrr": 1.0
+}

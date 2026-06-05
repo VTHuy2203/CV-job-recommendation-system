@@ -1,0 +1,181 @@
+<mxfile host="app.diagrams.net" agent="Codex" pages="2">
+  <diagram name="Hình 2.1 - Use-Case Tải lên CV" id="0">
+    <mxGraphModel dx="1703" dy="940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="u-title" parent="1" style="text;html=1;align=left;verticalAlign=top;fontSize=26;fontStyle=1;" value="Hình 2.1: Sơ đồ Use-Case - Tải lên CV" vertex="1">
+          <mxGeometry height="40" width="650" x="50" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="u-actor" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=16;fontStyle=1;" value="Ứng viên" vertex="1">
+          <mxGeometry height="130" width="70" x="90" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="u-choose" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=15;fontStyle=1;" value="Chọn tệp CV" vertex="1">
+          <mxGeometry height="85" width="260" x="430" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="u-upload" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=15;fontStyle=1;" value="Tải CV lên&lt;br&gt;Upload CV" vertex="1">
+          <mxGeometry height="85" width="260" x="430" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="u-check" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=15;fontStyle=1;" value="Kiểm tra định dạng&lt;br&gt;PDF" vertex="1">
+          <mxGeometry height="85" width="270" x="760" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="u-save" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=15;fontStyle=1;" value="Lưu tệp tạm&lt;br&gt;uploads/" vertex="1">
+          <mxGeometry height="85" width="270" x="760" y="492.5" as="geometry" />
+        </mxCell>
+        <mxCell id="u-parser" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=15;fontStyle=1;" value="Bóc tách văn bản&lt;br&gt;PDF Parser" vertex="1">
+          <mxGeometry height="90" width="270" x="760" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="u-nlp" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=15;fontStyle=1;" value="Gửi text sang&lt;br&gt;module NLP" vertex="1">
+          <mxGeometry height="90" width="270" x="190" y="740" as="geometry" />
+        </mxCell>
+        <mxCell id="u-result" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fontSize=15;fontStyle=1;" value="Thông báo kết quả&lt;br&gt;upload" vertex="1">
+          <mxGeometry height="85" width="270" x="190" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e1" edge="1" parent="1" source="u-actor" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;" target="u-upload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e2" edge="1" parent="1" source="u-choose" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-upload" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e3" edge="1" parent="1" source="u-upload" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-check" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e4" edge="1" parent="1" source="u-upload" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-save" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e5" edge="1" parent="1" source="u-check" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-save" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e6" edge="1" parent="1" source="u-save" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-parser" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e7" edge="1" parent="1" source="u-parser" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-nlp" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-e8" edge="1" parent="1" source="u-nlp" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-result" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="u-note1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;spacing=10;" value="&lt;b&gt;Backend route&lt;/b&gt;&lt;br&gt;web/app.py&lt;br&gt;- nhận pdf_file&lt;br&gt;- kiểm tra .pdf&lt;br&gt;- gọi extract_all_text_from_pdf" vertex="1">
+          <mxGeometry height="130" width="300" x="1210" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="u-note2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;spacing=10;" value="&lt;b&gt;PDF Parser&lt;/b&gt;&lt;br&gt;utils/data_loader.py&lt;br&gt;PyMuPDF + pdfplumber&lt;br&gt;Fallback OCR nếu text quá ít" vertex="1">
+          <mxGeometry height="130" width="300" x="1210" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="u-note3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=12;align=left;spacing=10;" value="&lt;b&gt;NLP/User Builder&lt;/b&gt;&lt;br&gt;kg/user_builder.py&lt;br&gt;skill_variants.py&lt;br&gt;text_processing.py" vertex="1">
+          <mxGeometry height="130" width="300" x="1210" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="u-n1" edge="1" parent="1" source="u-save" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="u-note1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1060" y="535" as="sourcePoint" />
+            <mxPoint x="1390" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="oFZAbSSJAieL-pR-mC_I-1" connectable="0" parent="u-n1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Text" vertex="1">
+          <mxGeometry relative="1" x="-0.9909" y="2" as="geometry">
+            <mxPoint x="8" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u-n2" edge="1" parent="1" source="u-parser" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="u-note2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1360" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="u-n3" edge="1" parent="1" source="u-nlp" style="endArrow=open;html=1;rounded=0;strokeWidth=2;edgeStyle=orthogonalEdgeStyle;dashed=1;" target="u-note3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Hình 2.2 - Use-Case Gợi ý việc làm" id="1">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="r-title" value="Hình 2.2: Sơ đồ Use-Case - Gợi ý việc làm &amp; Xem giải thích" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=26;fontColor=#12304F;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="60" y="35" width="950" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="r-sub" value="Góc nhìn phân tích và thiết kế hệ thống cho recommendation và explainable matching" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=14;fontColor=#526173;" parent="1" vertex="1">
+          <mxGeometry x="60" y="75" width="880" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r-actor" value="Ứng viên" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=16;fontStyle=1;fontColor=#12304F;strokeColor=#0F172A;" parent="1" vertex="1">
+          <mxGeometry x="90" y="410" width="70" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="r-boundary" value="Hệ thống Job Match AI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1F4E79;fontSize=18;fontStyle=1;fontColor=#1F4E79;align=left;verticalAlign=top;spacing=18;" parent="1" vertex="1">
+          <mxGeometry x="310" y="130" width="900" height="760" as="geometry" />
+        </mxCell>
+        <mxCell id="r-view" value="Xem việc làm&lt;br&gt;phù hợp" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF3FF;strokeColor=#1F4E79;fontSize=15;fontStyle=1;fontColor=#1F2933;" parent="1" vertex="1">
+          <mxGeometry x="420" y="230" width="280" height="85" as="geometry" />
+        </mxCell>
+        <mxCell id="r-topk" value="Lấy Top-K&lt;br&gt;recommendations" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF3FF;strokeColor=#1F4E79;fontSize=15;fontStyle=1;fontColor=#1F2933;" parent="1" vertex="1">
+          <mxGeometry x="420" y="410" width="280" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="r-score" value="Tính điểm&lt;br&gt;Hybrid Scoring" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF3FF;strokeColor=#1F4E79;fontSize=15;fontStyle=1;fontColor=#1F2933;" parent="1" vertex="1">
+          <mxGeometry x="770" y="230" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="r-sort" value="Sắp xếp giảm dần&lt;br&gt;theo match score" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF3FF;strokeColor=#1F4E79;fontSize=15;fontStyle=1;fontColor=#1F2933;" parent="1" vertex="1">
+          <mxGeometry x="770" y="410" width="300" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="r-select" value="Chọn một job&lt;br&gt;để xem phân tích" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF3FF;strokeColor=#1F4E79;fontSize=15;fontStyle=1;fontColor=#1F2933;" parent="1" vertex="1">
+          <mxGeometry x="420" y="620" width="290" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="r-explain" value="Xem giải thích&lt;br&gt;matched/missing skills" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF3FF;strokeColor=#1F4E79;fontSize=15;fontStyle=1;fontColor=#1F2933;" parent="1" vertex="1">
+          <mxGeometry x="770" y="620" width="300" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="r-roadmap" value="Xem roadmap&lt;br&gt;kỹ năng còn thiếu" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#EAF3FF;strokeColor=#1F4E79;fontSize=15;fontStyle=1;fontColor=#1F2933;" parent="1" vertex="1">
+          <mxGeometry x="770" y="790" width="300" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="r-a1" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;" parent="1" edge="1" source="r-actor" target="r-view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-a2" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;" parent="1" edge="1" source="r-actor" target="r-select">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-e1" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-view" target="r-topk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-e2" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-topk" target="r-score">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-e3" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-score" target="r-sort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-e4" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-topk" target="r-sort">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-e5" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-select" target="r-explain">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-e6" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#334155;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-explain" target="r-roadmap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-note1" value="&lt;b&gt;API kết quả&lt;/b&gt;&lt;br&gt;web/app.py&lt;br&gt;/results?top_k=10&lt;br&gt;trả JSON top jobs, score, components" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF6FF;strokeColor=#1D4ED8;fontSize=12;fontColor=#1F2933;align=left;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="1270" y="190" width="300" height="135" as="geometry" />
+        </mxCell>
+        <mxCell id="r-note2" value="&lt;b&gt;Recommendation Engine&lt;/b&gt;&lt;br&gt;scoring/user_job_score.py&lt;br&gt;score = skill + text + location + role + exp + salary&lt;br&gt;có domain filtering" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7ED;strokeColor=#C2410C;fontSize=12;fontColor=#1F2933;align=left;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="1270" y="390" width="300" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="r-note3" value="&lt;b&gt;Explainability&lt;/b&gt;&lt;br&gt;scoring/xai.py&lt;br&gt;matched_skills&lt;br&gt;missing_skills&lt;br&gt;paths giải thích" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#047857;fontSize=12;fontColor=#1F2933;align=left;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="1270" y="610" width="300" height="145" as="geometry" />
+        </mxCell>
+        <mxCell id="r-note4" value="&lt;b&gt;Dữ liệu/Graph&lt;/b&gt;&lt;br&gt;Excel job data + SQLite app.db&lt;br&gt;NetworkX graph trong RAM&lt;br&gt;Không dùng Neo4j" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#475569;fontSize=12;fontColor=#1F2933;align=left;spacing=10;" parent="1" vertex="1">
+          <mxGeometry x="1270" y="805" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="r-n1" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#64748B;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-topk" target="r-note1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-n2" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#64748B;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-sort" target="r-note2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-n3" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#64748B;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-explain" target="r-note3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-n4" style="endArrow=open;html=1;rounded=0;strokeWidth=2;strokeColor=#64748B;edgeStyle=orthogonalEdgeStyle;dashed=1;" parent="1" edge="1" source="r-roadmap" target="r-note4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r-formula" value="MatchScore = 0.45*Skill + 0.22*Text + 0.06*Location + 0.17*Role + 0.07*Experience + 0.03*Salary" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=14;fontColor=#3730A3;fontStyle=1;" parent="1" vertex="1">
+          <mxGeometry x="330" y="920" width="850" height="35" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

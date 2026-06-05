@@ -1,0 +1,525 @@
+{% extends "base.html" %}
+
+{% block head %}
+<style>
+    .job-detail-header {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        color: white;
+        padding: 5rem 0; /* Trở về padding cân đối */
+        border-radius: 0 0 2rem 2rem;
+        position: relative;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .navbar {
+        z-index: 10000 !important; /* Ưu tiên cao nhất cho thanh điều hướng */
+    }
+
+    .job-detail-card {
+        background: var(--card-bg, #ffffff);
+        border-radius: 1.5rem;
+        box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.1), 0 10px 15px -10px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--border-color, rgba(0,0,0,0.05));
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+    }
+
+    .score-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2rem;
+        font-weight: 800;
+        color: white;
+        background: conic-gradient(#10b981 0deg, #e5e7eb 0);
+        position: relative;
+        transition: background 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .score-circle::before {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: var(--card-bg, #ffffff);
+        border-radius: 50%;
+    }
+
+    .score-value {
+        position: relative;
+        z-index: 1;
+        color: #10b981;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: all 0.5s ease 1s;
+    }
+
+    .score-value.show {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .skill-badge {
+        font-size: 0.85rem;
+        padding: 0.6rem 1.2rem;
+        border-radius: 2rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .skill-matched {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: #059669;
+        border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .skill-missing-item {
+        padding: 1rem;
+        border-radius: 1rem;
+        background: rgba(239, 68, 68, 0.03);
+        border: 1px solid rgba(239, 68, 68, 0.1);
+        margin-bottom: 1rem;
+        transition: all 0.2s ease;
+    }
+
+    .skill-missing-item:hover {
+        background: rgba(239, 68, 68, 0.06);
+        border-color: rgba(239, 68, 68, 0.2);
+    }
+
+    .breakdown-row {
+        display: grid;
+        grid-template-columns: 92px 1fr 44px;
+        gap: 0.75rem;
+        align-items: center;
+        font-size: 0.85rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .roadmap-step {
+        border: 1px solid rgba(59, 130, 246, 0.16);
+        border-radius: 1rem;
+        padding: 1rem;
+        background: rgba(59, 130, 246, 0.04);
+        margin-bottom: 0.9rem;
+    }
+
+    .tip-link {
+        color: #ef4444;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+    }
+
+    .tip-link:hover {
+        text-decoration: underline;
+    }
+
+    /* Toast Styles */
+    #toast-container {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 9999;
+    }
+
+    .custom-toast {
+        background: #111827;
+        color: white;
+        padding: 1rem 1.5rem;
+        border-radius: 1rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transform: translateY(100px);
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .custom-toast.show {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    :root {
+        --score-track: #e5e7eb;
+    }
+
+    [data-theme="dark"] {
+        --score-track: #374151;
+    }
+
+    [data-theme="dark"] .job-detail-card,
+    [data-theme="dark"] .score-circle::before {
+        background: #1f2937;
+    }
+
+    [data-theme="dark"] .skill-missing-item {
+        background: rgba(239, 68, 68, 0.05);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="toast-container"></div>
+
+{% if error %}
+<div class="container py-5 text-center">
+    <div class="py-5">
+        <i class="bi bi-exclamation-triangle display-1 text-warning mb-4"></i>
+        <h1 class="display-4 fw-bold">{{ error }}</h1>
+        <p class="lead text-muted">The job listing you are looking for might have expired or doesn't exist.</p>
+        <a href="/results-page" class="btn btn-primary btn-lg rounded-pill px-5 mt-4">
+            <i class="bi bi-arrow-left me-2"></i> Back to Listings
+        </a>
+    </div>
+</div>
+{% else %}
+<div class="job-detail-header">
+    <div class="container">
+        <a href="/results-page" class="back-btn" style="color: rgba(255, 255, 255, 0.8); text-decoration: none;">
+            <i class="bi bi-arrow-left"></i> Back to results
+        </a>
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-2">{{ job.title }}</h1>
+                <div class="d-flex flex-wrap gap-3 align-items-center opacity-90">
+                    <span><i class="bi bi-building me-2"></i>{{ job.company }}</span>
+                    <span><i class="bi bi-geo-alt me-2"></i>{{ job.city }}</span>
+                    <span><i class="bi bi-briefcase me-2"></i>AI Matched Role</span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                <a href="{{ job.url }}" target="_blank" class="apply-btn" style="background: white; color: #1e3a8a; padding: 1rem 2rem; border-radius: 0.75rem; font-weight: 700; text-decoration: none; display: inline-block;">
+                    Apply Now <i class="bi bi-box-arrow-up-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5" style="margin-top: 2.6rem;">
+    <div class="row g-4">
+        <!-- Left Side: Job Content -->
+        <div class="col-lg-7">
+            <div class="job-detail-card p-4 p-md-5">
+                <div class="mb-5">
+                    <h3 class="job-section-title d-flex align-items-center gap-2 mb-4">
+                        <i class="bi bi-file-earmark-text text-primary"></i> Job Details
+                    </h3>
+                    
+                    {% if job.description %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-2 text-primary small uppercase tracking-wider">Description</h6>
+                        <div class="text-muted leading-relaxed js-job-translate-field" data-field="description" style="white-space: pre-line;">{{ job.description }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if job.requirements %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-2 text-primary small uppercase tracking-wider">Requirements</h6>
+                        <div class="text-muted leading-relaxed js-job-translate-field" data-field="requirements" style="white-space: pre-line;">{{ job.requirements }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if job.benefits %}
+                    <div class="mb-4">
+                        <h6 class="fw-bold mb-2 text-primary small uppercase tracking-wider">Benefits</h6>
+                        <div class="text-muted leading-relaxed js-job-translate-field" data-field="benefits" style="white-space: pre-line;">{{ job.benefits }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% if not job.description and not job.requirements %}
+                    <p class="text-muted italic">Full details are available on the application page.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: AI Analysis & Skills -->
+        <div class="col-lg-5">
+            <div class="sticky-top" style="top: 6rem; z-index: 10;">
+                <div class="job-detail-card p-4 mb-4">
+                    <h4 class="fw-bold mb-4 d-flex align-items-center gap-2">
+                        <i class="bi bi-stars text-warning"></i> AI Assessment
+                    </h4>
+                    
+                    <div class="d-flex flex-column align-items-center mb-4">
+                        <div id="scoreCircle" class="score-circle mb-3">
+                            <span id="scoreValue" class="score-value">0%</span>
+                        </div>
+                        <span class="fw-bold text-muted">Matching Confidence</span>
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 border mb-4">
+                        <h6 class="fw-bold small mb-2"><i class="bi bi-chat-left-dots text-primary me-2"></i>AI Insight</h6>
+                        <p class="small text-muted mb-0">{{ job.ai_insight }}</p>
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 border mb-4">
+                        <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                            <h6 class="fw-bold small mb-0">
+                                <i class="bi bi-cpu text-success me-2"></i>Ollama Explanation
+                            </h6>
+                            <button class="btn btn-sm btn-outline-success" id="ollamaExplainBtn" onclick="loadOllamaExplanation()">
+                                Generate
+                            </button>
+                        </div>
+                        <div class="small text-muted" id="ollamaExplanation">
+                            Use your local Ollama model to generate a Vietnamese explanation from the real score breakdown and skill gaps.
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between small mb-2">
+                            <span class="text-muted">Skill Coverage</span>
+                            <span class="fw-bold text-primary">{{ job.skill_coverage }}</span>
+                        </div>
+                        <div class="progress" style="height: 8px; background: rgba(0,0,0,0.05); border-radius: 4px;">
+                            <div class="progress-bar bg-primary" style="width: 0%; transition: width 1.5s ease-out; border-radius: 4px;" id="skillProgress"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold small mb-3">Score Breakdown</h6>
+                        {% for key, label in [('skill', 'Skill'), ('text', 'Text'), ('location', 'Location'), ('role', 'Role'), ('experience', 'Experience'), ('salary', 'Salary')] %}
+                        {% set val = (job.components.get(key, 0) * 100) | round | int %}
+                        <div class="breakdown-row">
+                            <span class="text-muted">{{ label }}</span>
+                            <div class="progress" style="height: 7px;">
+                                <div class="progress-bar bg-info" style="width: {{ val }}%"></div>
+                            </div>
+                            <strong>{{ val }}%</strong>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold small mb-3">Matched Skills</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for skill in job.matched_skills %}
+                            <span class="skill-badge skill-matched">
+                                <i class="bi bi-check-lg"></i> 
+                                {{ skill.skill if skill is mapping else skill }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h6 class="fw-bold small mb-3 text-warning">Missing Skills</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for item in job.missing_skills %}
+                            <span class="badge bg-light text-dark border p-2" style="font-weight: 500;">
+                                {{ item.name if item is mapping else item }}
+                            </span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <button id="saveBtn" class="btn btn-outline-primary w-100 rounded-3 py-3 fw-bold" onclick="saveJob()">
+                        <i class="bi bi-bookmark me-2"></i> Save to My Tracker
+                    </button>
+                </div>
+
+                <!-- Learning Recommendations -->
+                <div class="job-detail-card p-4">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-mortarboard text-danger me-2"></i>Grow Your Profile</h6>
+                    {% if job.roadmap and job.roadmap.roadmap %}
+                    <div class="small text-muted mb-3">
+                        Current match {{ (job.roadmap.current_match_score * 100) | round | int }}%,
+                        expected {{ (job.roadmap.expected_score_after_learning * 100) | round | int }}% after closing key gaps.
+                    </div>
+                    {% for step in job.roadmap.roadmap[:3] %}
+                    <div class="roadmap-step">
+                        <div class="d-flex justify-content-between gap-2 mb-2">
+                            <div class="fw-bold">{{ step.skill }}</div>
+                            <span class="badge bg-primary bg-opacity-10 text-primary">Week {{ step.week }}</span>
+                        </div>
+                        <div class="small text-muted mb-2">{{ step.why }}</div>
+                        <ul class="small mb-2 ps-3">
+                            {% for task in step.tasks[:3] %}
+                            <li>{{ task }}</li>
+                            {% endfor %}
+                        </ul>
+                        <div class="small"><strong>Project:</strong> {{ step.project_output }}</div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="row g-2">
+                        {% for item in job.missing_skills[:3] %}
+                        <div class="col-12">
+                            <div class="p-2 border rounded-3 bg-light bg-opacity-50">
+                                <div class="small fw-bold">{{ item.name if item is mapping else item }}</div>
+                                <a href="{{ item.url if item is mapping else 'https://www.google.com/search?q=learn+' + item + '+online' }}" target="_blank" class="extra-small text-danger text-decoration-none">
+                                    Recommended Course <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Animate Score Circle
+    const targetScore = {{ (job.score * 100) | round | int }};
+    const circle = document.getElementById('scoreCircle');
+    const valueTxt = document.getElementById('scoreValue');
+    const progress = document.getElementById('skillProgress');
+    
+    setTimeout(() => {
+        circle.style.background = `conic-gradient(#10b981 ${targetScore * 3.6}deg, var(--score-track) 0)`;
+        valueTxt.innerText = targetScore + '%';
+        valueTxt.classList.add('show');
+        progress.style.width = '{{ job.skill_coverage }}';
+    }, 300);
+
+    translateJobPostingForVietnamese();
+});
+
+async function translateJobPostingForVietnamese() {
+    const lang = typeof getCurrentLanguage === 'function' ? getCurrentLanguage() : localStorage.getItem('language');
+    if (lang !== 'vi') return;
+
+    const fields = Array.from(document.querySelectorAll('.js-job-translate-field'));
+    if (!fields.length) return;
+
+    const originalTexts = new Map(fields.map(el => [el.dataset.field, el.textContent]));
+    fields.forEach(el => {
+        el.dataset.originalText = el.textContent;
+        el.textContent = typeof t === 'function' ? t('Translating job posting...') : 'Đang dịch nội dung tuyển dụng...';
+    });
+
+    try {
+        const res = await fetch('/api/translate/job/{{ job.job_id }}', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ fields: fields.map(el => el.dataset.field) })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || 'Translation unavailable');
+
+        fields.forEach(el => {
+            const field = el.dataset.field;
+            el.textContent = data.translations?.[field] || originalTexts.get(field) || '';
+        });
+    } catch (err) {
+        console.warn('Job translation failed:', err);
+        fields.forEach(el => {
+            el.textContent = originalTexts.get(el.dataset.field) || el.dataset.originalText || '';
+        });
+        showToast('Could not translate this job posting. Showing original content.', 'bi-exclamation-triangle-fill');
+    }
+}
+
+function showToast(message, icon = 'bi-check-circle-fill') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.className = 'custom-toast';
+    toast.innerHTML = `<i class="bi ${icon} text-success"></i> <span>${typeof t === 'function' ? t(message) : message}</span>`;
+    container.appendChild(toast);
+    
+    setTimeout(() => toast.classList.add('show'), 100);
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    }, 3000);
+}
+
+function saveJob() {
+    const btn = document.getElementById('saveBtn');
+    const originalHtml = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span> ${typeof t === 'function' ? t('Saving...') : 'Saving...'}`;
+
+    const jobData = {
+        title: "{{ job.title }}",
+        company: "{{ job.company }}",
+        loc: "{{ job.city }}",
+        status: 'saved',
+        job_id: "{{ job.id }}",
+        url: "{{ job.url }}"
+    };
+    
+    fetch('/api/kanban/add', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(jobData)
+    })
+    .then(async res => {
+        if (!res.ok) throw new Error('Failed to save');
+        return res.json();
+    })
+    .then(data => {
+        btn.innerHTML = `<i class="bi bi-check-lg me-2"></i> ${typeof t === 'function' ? t('Saved!') : 'Saved!'}`;
+        showToast('Job successfully added to your tracker!');
+        setTimeout(() => {
+            btn.innerHTML = originalHtml;
+            btn.disabled = false;
+        }, 2000);
+    })
+    .catch(err => {
+        console.error(err);
+        btn.innerHTML = originalHtml;
+        btn.disabled = false;
+        showToast('Error saving job', 'bi-x-circle-fill');
+    });
+}
+
+async function loadOllamaExplanation() {
+    const btn = document.getElementById('ollamaExplainBtn');
+    const box = document.getElementById('ollamaExplanation');
+    if (!btn || !box) return;
+
+    const original = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+    box.textContent = typeof t === 'function' ? t('Generating explanation...') : 'Generating explanation...';
+
+    try {
+        const res = await fetch('/api/explain/job/{{ job.job_id }}');
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.error || (typeof t === 'function' ? t('Failed to generate explanation') : 'Failed to generate explanation'));
+
+        const sourceLabel = data.source === 'ollama'
+            ? `Ollama (${data.model})`
+            : (typeof t === 'function' ? t('Fallback explanation') : 'Fallback explanation');
+        box.innerHTML = `
+            <div class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 mb-2">${sourceLabel}</div>
+            <div style="white-space: pre-line;">${escapeLocalHtml(data.explanation || '')}</div>
+        `;
+    } catch (err) {
+        box.textContent = err.message;
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = original;
+    }
+}
+
+function escapeLocalHtml(text) {
+    return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+[
+  {
+    "case_id": "CV_DA_001",
+    "description": "Sample Data Analyst CV",
+    "relevant_roles": [
+      "Data Analyst",
+      "BI Analyst",
+      "Business Analyst"
+    ],
+    "predicted_roles": [
+      "Data Analyst",
+      "Accountant",
+      "BI Analyst",
+      "Data Scientist"
+    ]
+  },
+  {
+    "case_id": "CV_BE_001",
+    "description": "Sample Backend Developer CV",
+    "relevant_roles": [
+      "Backend Developer",
+      "Software Engineer"
+    ],
+    "predicted_roles": [
+      "Software Engineer",
+      "Backend Developer",
+      "Frontend Developer"
+    ]
+  }
+]
